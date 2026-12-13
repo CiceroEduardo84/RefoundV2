@@ -4,7 +4,7 @@ import { Button } from "../components/Button";
 import { Input } from "../components/Input";
 import { useState } from "react";
 import { api } from "../services/api";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AxiosError } from "axios";
 
 const signUpSchema = z
@@ -26,7 +26,7 @@ export function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
   async function onSubmit(e: React.FormEvent) {
@@ -95,16 +95,15 @@ export function SignUp() {
         onChange={(e) => setPasswordConfirm(e.target.value)}
       />
 
-      <Button type="submit" isLoading={isLoading}>
-        Cadastrar
-      </Button>
+      {/* isLoading={isLoading} */}
+      <Button type="submit">Cadastrar</Button>
 
-      <a
-        href="/"
+      <Link
+        to="/"
         className="text-sm font-semibold text-gray-100 mt-10 mb-4 text-center hover:text-green-800 transition ease-linear"
       >
         Já tenho uma conta
-      </a>
+      </Link>
     </form>
   );
 }

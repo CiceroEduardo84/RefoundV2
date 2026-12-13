@@ -5,6 +5,7 @@ import { z, ZodError } from "zod";
 import { api } from "../services/api";
 import { AxiosError } from "axios";
 import { useAuth } from "../hooks/useAuth";
+import { Link } from "react-router";
 
 const signInScheme = z.object({
   email: z.string().email({ message: "E-mial inválido" }),
@@ -58,17 +59,16 @@ export function SignIn() {
       <p className="text-sm text-red-600 text-center my-4 font-medium">
         {state?.message}
       </p>
+      
+      {/* isLoading={isLoading} */}
+      <Button type="submit">Entrar</Button>
 
-      <Button type="submit" isLoading={isLoading}>
-        Entrar
-      </Button>
-
-      <a
-        href="/signup"
+      <Link
+        to="/signup"
         className="text-sm font-semibold text-gray-100 mt-10 mb-4 text-center hover:text-green-800 transition ease-linear"
       >
         Criar Conta
-      </a>
+      </Link>
     </form>
   );
 }
