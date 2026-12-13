@@ -59,7 +59,7 @@ export function Refund() {
 
       await api.post("/refunds", {
         ...data,
-        filename: response.data.filename,
+        filename: response.data.fileName,
       });
 
       navigate("/confirm", { state: { fromSubmit: true } });
@@ -164,8 +164,8 @@ export function Refund() {
           onChange={(e) => e.target.files && setFilename(e?.target.files[0])}
         />
       )}
-
-      <Button type="submit" isLoading={isLoading}>
+{/* isLoading={isLoading} */}
+      <Button type="submit" >
         {params.id ? "Voltar" : "Enviar"}
       </Button>
     </form>
